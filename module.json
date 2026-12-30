@@ -1,4 +1,4 @@
-﻿{
+{
   "id": "json-grab",
   "title": "JSON Grab",
   "description": "Share any Actor or Item as a QR code and a copyable link that serves the document's JSON export. Scan or paste the link in any browser, curl, or fetch call to grab the file.",

@@ -250,6 +250,43 @@ user deciding).
       correct; slots block correctly absent for non-casters.
 - [ ] CORS or same-origin hosting guidance in README once the app platform is chosen.
 
+### V0.2 backlog: payload additions for the companion app
+Features the app wants that require grabbing more data from Foundry or changing the
+payload mapper. Deferred by decision (2026-08-29): v0.1 app work is bug fixes and UI
+tweaks only; anything touching the payload lands here and ships together as v0.2
+(schema stays version 1 while additions are purely additive).
+
+- [ ] **Miscellaneous traits block** for the app's collapsible card: senses
+      (darkvision etc.), damage resistances / immunities / vulnerabilities, condition
+      immunities, damage modification, armor and weapon proficiencies, languages.
+      Ship as arrays of display strings localized at export time via CONFIG.DND5E
+      lookups (dnd5e nests language and proficiency ids, so map inside Foundry, not in
+      the app). App shows only populated groups and hides the card when all are empty.
+- [ ] **Item and feature descriptions** (added 2026-08-29, broadened same day): include
+      `description` on ALL item entries the way spells already carry it, so the app can
+      expand features (Bardic Inspiration and friends) and gear alike to read what they
+      do. Watch payload size on item-heavy characters.
+- [ ] **Sanitize temporary effects** (added 2026-08-29): the payload is built from the
+      PREPARED actor, so temporary active effects (buff spells, conditions applied at
+      share time) currently bake into the derived numbers (AC, abilities, speed). Build
+      the export from a baseline with temporary effects suppressed so the app gets the
+      character's resting values, not a snapshot of mid-fight buffs.
+
+### DM tools backlog: NPC stat block support
+Noted 2026-08-29: the app's sheet UI is essentially a PLAYER character sheet. NPCs (the
+Shrub and every monster) render through the same layout today, which works but undersells
+stat blocks, especially higher CR ones. A dedicated NPC render is a DM-facing feature
+track of its own.
+
+- [ ] Payload: NPC-specific fields the mapper does not pull yet, notably legendary
+      action and legendary resistance pools (dnd5e keeps them in
+      `system.resources.legact` / `legres` / `lair`, separate from PC resources) and
+      identifying legendary/lair/reaction actions among feat items (dnd5e marks them
+      via activation type).
+- [ ] App: an NPC stat block layout (CR prominent, action categories: Actions,
+      Legendary Actions, Reactions, Lair Actions; legendary resistance tracker pips).
+      DM quality of life: the GM's phone as a monster reference at the table.
+
 ### M4: Release engineering
 - [ ] `release.yml`: on published GitHub Release, stamp `version`/`download` into
       `module.json`, build `module.zip`, attach both to the release. Stable manifest URL:
